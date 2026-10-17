@@ -37,8 +37,8 @@ targets:
     settings:
       base:
         # Change this if Xcode says the bundle id is taken (must be unique per Apple ID).
-        PRODUCT_BUNDLE_IDENTIFIER: com.fit3bridge.gokul
+        PRODUCT_BUNDLE_IDENTIFIER: com.gokularumugam.fit3bridge.app
         CODE_SIGN_STYLE: Automatic
         TARGETED_DEVICE_FAMILY: "1"
-        # Set your (free) Personal Team in Xcode → Signing & Capabilities.
-        DEVELOPMENT_TEAM: ""
+        # Personal Team (free Apple ID) – set here, not only in Xcode, or xcodegen will wipe it.
+        DEVELOPMENT_TEAM: DX6K78B9BF

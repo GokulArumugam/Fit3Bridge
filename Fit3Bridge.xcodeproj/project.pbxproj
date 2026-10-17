@@ -114,7 +114,7 @@
 				LastUpgradeCheck = 1430;
 				TargetAttributes = {
 					B328A9036511CA497B9818D9 = {
-						DevelopmentTeam = "";
+						DevelopmentTeam = DX6K78B9BF;
 						ProvisioningStyle = Automatic;
 					};
 				};
@@ -165,13 +165,13 @@
 				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
 				CODE_SIGN_IDENTITY = "iPhone Developer";
 				CODE_SIGN_STYLE = Automatic;
-				DEVELOPMENT_TEAM = "";
+				DEVELOPMENT_TEAM = DX6K78B9BF;
 				INFOPLIST_FILE = App/Info.plist;
 				LD_RUNPATH_SEARCH_PATHS = (
 					"$(inherited)",
 					"@executable_path/Frameworks",
 				);
-				PRODUCT_BUNDLE_IDENTIFIER = com.fit3bridge.gokul;
+				PRODUCT_BUNDLE_IDENTIFIER = com.gokularumugam.fit3bridge.app;
 				SDKROOT = iphoneos;
 				TARGETED_DEVICE_FAMILY = 1;
 			};
@@ -248,13 +248,13 @@
 				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
 				CODE_SIGN_IDENTITY = "iPhone Developer";
 				CODE_SIGN_STYLE = Automatic;
-				DEVELOPMENT_TEAM = "";
+				DEVELOPMENT_TEAM = DX6K78B9BF;
 				INFOPLIST_FILE = App/Info.plist;
 				LD_RUNPATH_SEARCH_PATHS = (
 					"$(inherited)",
 					"@executable_path/Frameworks",
 				);
-				PRODUCT_BUNDLE_IDENTIFIER = com.fit3bridge.gokul;
+				PRODUCT_BUNDLE_IDENTIFIER = com.gokularumugam.fit3bridge.app;
 				SDKROOT = iphoneos;
 				TARGETED_DEVICE_FAMILY = 1;
 			};

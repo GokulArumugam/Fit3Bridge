@@ -1,6 +1,6 @@
 # Status, decisions & next steps
 
-_Last updated: 2026-10-09_
+_Last updated: 2026-10-17_
 
 ## TL;DR
 
@@ -8,8 +8,8 @@ _Last updated: 2026-10-09_
 |---|---|
 | Protocol (SAP over BLE) | ✅ ported, unit-checked against real captured packets (Swift 59 checks, JS 29) |
 | **Verified on the real band** (via `web/` page in Bluefy on the iPhone) | ✅ connect + handshake + first-run setup, ✅ notifications show, ✅ **call ringing via call service (SAP 3)**, ✅ answer/hang-up → missed call, battery, time sync |
-| Native iOS app (`App/`) | ✅ compiles (CI + local Xcode 27), IPA published as release `latest` — ❌ **never run on the phone yet** |
-| Installing the app on the iPhone | ⛔ **blocked** – see "Installation" below |
+| Native iOS app (`App/`) | ✅ **installed & verified on the iPhone 17 (iOS 27.0)** — on-device: connect + notifications, incoming-call ringing, background reconnect, battery/time sync (2026-10-17). IPA still published as release `latest` |
+| Installing the app on the iPhone | ✅ **solved** – Xcode on the personal Mac + free Personal Team; re-sign every ~7 days via `scripts/reinstall.sh` |
 | SMS via Shortcuts | implemented (App Intent), untested on device |
 | Gmail | planned (iCloud-forward trick), not implemented |
 | Watch face switching | implemented (app + web); **user actually wants installing new faces** → later |
@@ -33,30 +33,37 @@ _Last updated: 2026-10-09_
 6. User got Xcode (27.0) on the work Mac, but the Mac's corporate endpoint security **blocks the iPhone's USB
    data channel** (`usbmuxd: start failed ((iokit/common) not permitted)`), so Finder/Xcode never see the phone
    and Developer Mode never appears. Decided: wait for the user's **personal laptop**.
+7. **2026-10-17 — installed & verified on the phone.** Xcode 27.1 on the user's MacBook Pro (macOS 27.0.1;
+   no corporate blockers here, `usbmuxd` runs fine). Personal Team `DX6K78B9BF` + bundle id
+   `com.gokularumugam.fit3bridge.app` set in `project.yml` (survives `xcodegen generate`). The Developer Mode
+   toggle did not appear until Xcode's **Device Hub** had been opened once with the phone attached
+   (force-closing Settings + replugging the cable also helps). Signed build via
+   `xcodebuild -allowProvisioningUpdates` created the team provisioning profile automatically; installed with
+   `xcrun devicectl device install app`; the Apple Development certificate was trusted in iOS Settings.
+   **User verified all P0 items on the real band: notifications, incoming-call ringing, background
+   reconnect, battery/time sync.** Weekly refresh: `scripts/reinstall.sh`.
 
-## Installation (current blocker)
+## Installation (solved 2026-10-17)
 
-Options, in order of preference:
-1. **SideStore** (free): one-time setup from any personal Windows/Mac/Linux computer (see docs.sidestore.io,
-   "iloader"/pairing file), then install `Fit3Bridge.ipa` from the `latest` release; SideStore re-signs with
-   the user's free Apple ID and refreshes every 7 days **on the phone**.
-2. **Xcode on a personal Mac**: open project, Signing → Personal Team (personal Apple ID, NOT a work account),
-   iPhone Developer Mode on, ▶ Run. Free accounts expire every 7 days. `DEVELOPMENT_TEAM` in `project.yml` is
-   empty — set it there (not only in Xcode) or `xcodegen generate` will wipe it.
-3. **Paid Apple Developer (~₹8,700/yr) + TestFlight**: no computer at all; would need a CI workflow that signs
-   and uploads to App Store Connect (not built yet).
+Done on the owner's MacBook Pro with a free Apple ID (Personal Team `DX6K78B9BF`):
+1. Plug in the iPhone → **Trust**. Developer Mode: Settings → Privacy & Security → **Developer Mode**
+   (the toggle only appears after Xcode has seen the phone — open **Xcode → Open Developer Tool → Device Hub**
+   with the cable attached; force-close Settings on the phone / replug the cable if it's still missing).
+2. Build + install: **`scripts/reinstall.sh`** (signs + creates the provisioning profile automatically).
+3. First launch only: trust the certificate — Settings → General → VPN & Device Management →
+   "Apple Development: …" → **Trust**.
 
-Free-account notes: max 3 sideloaded apps, 7-day expiry; background modes (bluetooth-central, audio) and
-App Intents work without paid entitlements.
+Free-account apps expire after **7 days** — re-run `scripts/reinstall.sh` (phone plugged in + unlocked) or
+press ▶ in Xcode. Alternatives kept for reference: **SideStore** (re-signs on the phone; one-time pairing-file
+setup from any computer) and paid Apple Developer + TestFlight (no computer needed; CI signing not built).
 
 ## Next steps (roadmap)
 
-**P0 — get the native app running**
-- [ ] Install via SideStore / personal Mac (above).
-- [ ] First run: forget band in iOS Bluetooth settings only if connection fails; app → "Find my Galaxy Fit3".
-- [ ] Verify on device: handshake, test notification, **test call alert**, background reconnect after walking
-      away, state restoration after the app is killed by iOS (NOT force-quit), keep-alive toggle.
-- [ ] Verify `CallMonitor` with real incoming calls (needs "Keep running in background" on).
+**P0 — get the native app running** — ✅ DONE 2026-10-17 (installed + verified on the real phone/band)
+- [x] Install via Xcode on the personal Mac (free Personal Team) — refresh every ~7 days: `scripts/reinstall.sh`.
+- [x] First run on device: connect + first-run setup, notifications.
+- [x] Verified on device: handshake, notifications, **incoming-call ringing** (keep-alive on), background
+      reconnect, battery, time sync. (Not measured: state restoration after an iOS kill, keep-alive drain.)
 - [ ] Set up SMS automation (Shortcuts → Automation → Message → "Send to Galaxy Fit3") and verify it runs
       in the background (App Intent `openAppWhenRun = false`).
 - [ ] Collect the in-app Protocol log (share icon) if anything fails.

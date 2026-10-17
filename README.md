@@ -38,6 +38,7 @@ App/                iOS app (SwiftUI)
 web/                Web Bluetooth test page for the Bluefy browser (https://gokularumugam.github.io/Fit3Bridge/)
 docs/               STATUS.md (progress/roadmap), PROTOCOL.md (protocol reference)
 project.yml         XcodeGen spec → `xcodegen generate` creates Fit3Bridge.xcodeproj
+scripts/reinstall.sh  build + install onto a connected iPhone (weekly refresh)
 ```
 
 ## Install without a Mac/Xcode (recommended)
@@ -57,15 +58,27 @@ Connect → Send notification. (Foreground only – just for testing.)
 
 1. Install **Xcode** from the App Store, open it once, accept the licence, and let it install the iOS platform.
 2. Xcode → Settings → Accounts → **+** → Apple ID (a free account is fine).
-3. `open ~/projects/Fit3Bridge/Fit3Bridge.xcodeproj`
+3. `open Fit3Bridge.xcodeproj`
 4. Select the **Fit3Bridge** target → *Signing & Capabilities* → Team = *Your Name (Personal Team)*.
-   If the bundle id is "not available", change `com.fit3bridge.gokul` to something unique.
-5. Plug in the iPhone (USB-C), trust the Mac, then on the iPhone:
-   Settings → Privacy & Security → **Developer Mode** → On (phone restarts).
+   Signing is already set up for the owner (Team `DX6K78B9BF`, bundle id `com.gokularumugam.fit3bridge.app`);
+   forkers: change the bundle id in `project.yml`, then re-run `xcodegen generate`.
+5. Plug in the iPhone, tap **Trust**, then on the iPhone:
+   Settings → Privacy & Security → **Developer Mode** → On (phone restarts). If the toggle isn't there yet,
+   open **Xcode → Open Developer Tool → Device Hub** with the phone attached, force-close Settings on the
+   phone and replug the cable — it appears once Xcode has seen the phone.
 6. Pick the iPhone as run destination and press **▶︎ Run**.
 7. First launch only: iPhone Settings → General → VPN & Device Management → trust your developer certificate.
 
-Free-account apps expire after **7 days** – just press Run again (or use SideStore to refresh on the phone).
+### Refresh the app (free accounts expire every 7 days)
+
+Plug in + unlock the iPhone, then:
+
+```
+./scripts/reinstall.sh
+```
+
+It builds, signs, installs and launches automatically — no need to open Xcode. (Or just press ▶︎ in Xcode.)
+If the app won't open right after installing, trust the certificate again (step 7).
 
 ## First connection
 

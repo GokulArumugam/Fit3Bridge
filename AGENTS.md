@@ -43,6 +43,7 @@ web/                 Web Bluetooth test page (runs in the free iOS "Bluefy" brow
   fit3.test.mjs           `node web/fit3.test.mjs`
   index.html              test UI: connect, notify, real call ringing, watch faces, log
 project.yml          XcodeGen spec – the .xcodeproj is generated from it
+scripts/reinstall.sh  build + install onto a connected iPhone (weekly refresh for free Apple IDs)
 .github/workflows/   build.yml (unsigned IPA → release "latest"), pages.yml (web/ → GitHub Pages)
 ```
 
@@ -54,6 +55,7 @@ node web/fit3.test.mjs                      # protocol checks (JS)
 brew install xcodegen && xcodegen generate  # regenerate Fit3Bridge.xcodeproj after editing project.yml/adding files
 xcodebuild -project Fit3Bridge.xcodeproj -scheme Fit3Bridge -sdk iphoneos \
   -destination 'generic/platform=iOS' CODE_SIGNING_ALLOWED=NO build   # local compile check (needs Xcode)
+scripts/reinstall.sh                        # build + install to the connected iPhone (7-day refresh)
 ```
 
 Without Xcode you can still typecheck most app code against macOS:
@@ -83,7 +85,8 @@ CI (GitHub Actions, macOS runner, Xcode 16.4):
 
 ## Where to start next time
 
-See **docs/STATUS.md → "Next steps"**. Short version: the protocol is proven on the real band via the
-web page; the native app builds in CI but has **never run on the phone** because installation is blocked
-(the only Mac available so far is a locked-down work laptop). Step 1 is getting the IPA onto the iPhone
-(SideStore from the user's personal laptop, or Xcode on a personal Mac), then test the native app.
+See **docs/STATUS.md → "Next steps"**. Short version: the app is **installed and verified on the real
+phone + band** (2026-10-17, STATUS timeline #7) — notifications, incoming-call ringing, background
+reconnect and battery/time sync all work on-device. P0 is done; next up: **SMS forwarding automation**
+(Shortcuts → "Send to Galaxy Fit3", implemented but not yet verified on device) and **Gmail**
+(iCloud-forward + Mail automation). Refresh the phone build every ~7 days with `scripts/reinstall.sh`.
