@@ -13,6 +13,7 @@
 		8503DB64F0CCC69C20DC2B32 /* CallMonitor.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6AB66D455362846F43FC9EEA /* CallMonitor.swift */; };
 		90768E4A8F31A508687A7981 /* Logbook.swift in Sources */ = {isa = PBXBuildFile; fileRef = BF04E7728345B64CED6A0930 /* Logbook.swift */; };
 		97E09E3D3ACBBC286B9B5B2C /* BandManager.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0A8FEED9E05A1FCA4C735E4B /* BandManager.swift */; };
+		B70D573127A8C6D52DF53866 /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 4CD7BCC8360DB7E69C358549 /* Assets.xcassets */; };
 		CA565B6F00066E5D47C5E758 /* Fit3Kit in Frameworks */ = {isa = PBXBuildFile; productRef = 33F16104EB5A5446DD33976A /* Fit3Kit */; };
 		E9DFB213FB4D78DD6A46D175 /* Fit3BridgeApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = ADB3BA566FE6B54AF92D77F8 /* Fit3BridgeApp.swift */; };
 /* End PBXBuildFile section */
@@ -21,6 +22,7 @@
 		0A8FEED9E05A1FCA4C735E4B /* BandManager.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = BandManager.swift; sourceTree = "<group>"; };
 		33AAEA8431787F4561D8B527 /* Fit3Kit */ = {isa = PBXFileReference; lastKnownFileType = folder; name = Fit3Kit; path = Fit3Kit; sourceTree = SOURCE_ROOT; };
 		33E58F74E60CC03A3286A7D9 /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist; path = Info.plist; sourceTree = "<group>"; };
+		4CD7BCC8360DB7E69C358549 /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
 		6AB66D455362846F43FC9EEA /* CallMonitor.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CallMonitor.swift; sourceTree = "<group>"; };
 		6AF3DA6A65C4F3BC586DC0A5 /* KeepAlive.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = KeepAlive.swift; sourceTree = "<group>"; };
 		7F5947AC30ABF4B773FAAB89 /* Fit3Bridge.app */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = wrapper.application; path = Fit3Bridge.app; sourceTree = BUILT_PRODUCTS_DIR; };
@@ -62,6 +64,7 @@
 		914C483875DC001BA6127257 /* App */ = {
 			isa = PBXGroup;
 			children = (
+				4CD7BCC8360DB7E69C358549 /* Assets.xcassets */,
 				0A8FEED9E05A1FCA4C735E4B /* BandManager.swift */,
 				6AB66D455362846F43FC9EEA /* CallMonitor.swift */,
 				BA57121FC25D0791D1371F5B /* ContentView.swift */,
@@ -90,6 +93,7 @@
 			buildConfigurationList = 858267D602CB6CE8FF6675DB /* Build configuration list for PBXNativeTarget "Fit3Bridge" */;
 			buildPhases = (
 				D33F3BCE9A6873408C3753F4 /* Sources */,
+				F95BDD53F1DA6E451F51FF05 /* Resources */,
 				4CCC252FA7F2437448B8F4CA /* Frameworks */,
 			);
 			buildRules = (
@@ -140,6 +144,17 @@
 			);
 		};
 /* End PBXProject section */
+
+/* Begin PBXResourcesBuildPhase section */
+		F95BDD53F1DA6E451F51FF05 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				B70D573127A8C6D52DF53866 /* Assets.xcassets in Resources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXResourcesBuildPhase section */
 
 /* Begin PBXSourcesBuildPhase section */
 		D33F3BCE9A6873408C3753F4 /* Sources */ = {
